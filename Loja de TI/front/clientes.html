@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>Clientes</title></head>
+<body>
+  <form id="form">
+    <input name="Nome" placeholder="Nome" maxlength="100" required>
+    <input name="Email" type="email" placeholder="E-mail" maxlength="100" required>
+    <input name="Telefone" placeholder="Telefone" maxlength="15">
+    <input name="Endereco" placeholder="Endereço" maxlength="100">
+    <button>Cadastrar</button>
+  </form>
+  <p id="msg"></p>
+  <script>
+    const form = document.getElementById('form');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('../back/index.php/clientes/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const dados = await res.json();
+      msg.textContent = dados.mensagem || dados.erro;
+      if (res.ok) form.reset();
+    });
+  </script>
+</body>
+</html>
